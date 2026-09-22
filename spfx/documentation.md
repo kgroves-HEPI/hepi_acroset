@@ -4,7 +4,7 @@
 
 This document explains how a new user can run the Acroset SPFx web part in the SharePoint tenant workbench from a clean machine.
 
-This is an onboarding and handoff document only. It does not describe deployment or package release steps.
+This is an onboarding and handoff document only. For production packaging and deployment checks, see [the release handoff](docs/handoff.md#production-package) and [current release notes](docs/release-notes.md).
 
 ## Required URLs
 
@@ -113,9 +113,9 @@ Complete these values to make the handoff complete:
 - Support owner:
   `[ENTER VALUE]`
 - Expected SharePoint list columns:
-  `[ENTER VALUE]`
+  See [SharePoint dependencies](docs/sharepoint-dependencies.md#list-payload-expected-by-this-build).
 - Required document library name:
-  `[ENTER VALUE]`
+  `Acroset Data`
 - Security groups required for access:
   `[ENTER VALUE]`
 - Escalation path if SharePoint permissions fail:

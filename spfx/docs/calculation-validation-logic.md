@@ -1,45 +1,31 @@
-<!--
-File Name: calculation-validation-logic.md
-Project: Acroset
-Description: Narrative explanation of Acroset calculation validation rules and workflow assumptions.
-Author: Kaelan Groves
-Version: 1.0.0
-Created Date: 2026-04-23
-Modified Date: 2026-04-23
-Copyright: 2025. HEPI.
-License: Proprietary.
--->
+# Calculation and validation logic
 
-**REFERENCE: /src/config/runtimeConfig.ts**
+Current build: `1.0.0.1` (2026-09-22). Source: `src/features/acrosetForm/config/runtimeConfig.ts`, `validation/`, and `calculation/compute.ts`.
 
-**DATA VALIDATION**
+## Measurement entry
 
--- [0] Consistency across rows 
-Make sure that row values are within 0.010" or 0.25mm
--confirms consistency and no typos
+Two sets are selected by default. One-set mode requires only Set 1. Each active set requires two non-negative measurements per torque row. Pair differences must not exceed 0.010 in or 0.25 mm. Row averages must stay equal or decrease as torque rows advance. Display precision is three decimals for Imperial and two for Metric.
 
--- [1] Decreasing monotonicity
-Make sure that the average of row values is equal to or less than the previous row
-- confirms consistency and no typos
+## Retainer check
 
--- [2] Retainer thickness check
+Measured thickness remains required. Delta is measured thickness minus the selected model's nominal retainer thickness.
 
+| Delta (in) | Display | Submission behavior |
+| --- | --- | --- |
+| -0.010 through +0.010 | Good | Allowed |
+| -0.030 through below -0.010 | Warning; double-check measurement | Allowed |
+| Below -0.030 | Error; check entry and reusability criteria | Allowed for undersized retainer |
+| Above +0.010 | Error | Blocked |
 
-**CALCULATION VALIDATION**
+Metric retainer thresholds are the inch values multiplied by 25.4. These differ from the independently configured measurement-pair tolerance.
 
--- [0] Theoretical vs. Actual
-Real world reference : Snap on 50-250 ft-lb torque wrench 5% FS error
+## Regression and selection
 
-| Setting (ft·lb) | 5% of Setting        | Absolute Error (±) | Range (ft·lb)     |
-| --------------- | -------------------- | ------------------ | ----------------- |
-| 60              | 0.05 × 60 = **3.0**  | ±3.0               | **57.0 – 63.0**   |
-| 80              | 0.05 × 80 = **4.0**  | ±4.0               | **76.0 – 84.0**   |
-| 100             | 0.05 × 100 = **5.0** | ±5.0               | **95.0 – 105.0**  |
-| 120             | 0.05 × 120 = **6.0** | ±6.0               | **114.0 – 126.0** |
-| 140             | 0.05 × 140 = **7.0** | ±7.0               | **133.0 – 147.0** |
+1. Average each measurement pair and subtract measured retainer thickness.
+2. If there are at least five points, omit the first two and the final point from regression. Input validation still covers all rows.
+3. Fit torque (ft-lb) against corrected measurement displacement. Shim thickness is the x-intercept minus lookup preload.
+4. Require R² >= 0.95, average absolute torque error <= 5 ft-lb, and maximum absolute torque error <= 10 ft-lb.
+5. In one-set mode, accept Set 1 only; Set 2 and Combined are marked `Not entered`.
+6. In two-set mode, rank passing candidates by lowest maximum error, then lowest average error, then highest R², with Combined preferred on a tie.
 
-Note: The snap on torque wrench spec was used to derive the thresholds of the linear regression. 
-The thresholds were simplified to average error: 5 ft-lbs and max error 10 ft-lbs for the points used to calculate the regression.
-
--- [1] Compare set 1 and set 2 measurements
-Assuming that set points are within allowable tolerance. Pick set 1, set 2, or the average of both sets (combined) based lowest max error, then avg error, then highest R², then prefers Combined.
+A failed calculation produces no shim recommendation. The submission flow still attempts to save its CSVs and list record for review. Displayed result tolerance is ±0.001 in or ±0.03 mm.

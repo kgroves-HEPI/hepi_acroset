@@ -33,3 +33,18 @@ License: Proprietary.
 - If the list name changes, update the property pane value or default list title.
 - If folder paths change, update `src/features/acrosetForm/config/runtimeConfig.ts`.
 - If the tenant workbench URL changes, update `config/serve.json` and `docs/handoff.md`.
+
+## List payload expected by this build
+
+The application writes these internal field names; verify the live list supports these values:
+
+| Field | Value sent |
+| --- | --- |
+| `Title` | Work order, model, group, and location combined as text |
+| `Date` | ISO date/time derived from the selected date at noon UTC |
+| `Mechanic` | Mechanic name as text |
+| `Status` | `Pass` or calculation failure message as text |
+| `ResultsCsvUrl` | Hyperlink object with URL and filename description |
+| `MeasurementsCsvUrl` | Hyperlink object with URL and filename description |
+
+Users need permission to add list items and upload/read files in the `Acroset Data` library's `Results` and `Measurements` folders. These folders must already exist. The live schema, permissions, and notification automation were not verified during local packaging.

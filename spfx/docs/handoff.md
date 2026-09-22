@@ -51,3 +51,30 @@ https://hepartsint.sharepoint.com/teams/MSUSEngineering/_layouts/15/workbench.as
   - `kaelan.groves@hepi.com`
   - `chris.berry@hepi.com`
   - `jill.renfroe@hepi.com`
+
+## Production package
+
+Current solution version: `1.0.0.1`. Run from `spfx/` using Node `18.17.1` and the repository's installed Gulp CLI. On a clean machine, install the locked dependencies with `npm ci` first.
+
+```bash
+node --version
+./node_modules/.bin/gulp clean
+BROWSERSLIST_IGNORE_OLD_DATA=true ./node_modules/.bin/gulp bundle --ship
+./node_modules/.bin/gulp package-solution --ship
+```
+
+`BROWSERSLIST_IGNORE_OLD_DATA=true` suppresses the stale Browserslist dataset notice that otherwise makes this locked toolchain report a ship-build failure. It does not suppress lint or compiler errors or update browser data. The separate baseline-browser-mapping age notice remains visible.
+
+Package: `sharepoint/solution/acroset-spfx.sppkg`. Production assets are included in the package (`includeClientSideAssets: true`). `npm run build` alone is a development bundle, not this production release sequence.
+
+### Deployment and acceptance
+
+1. Review [release notes](release-notes.md), including the CSV limitations, and retain the currently deployed package for rollback.
+2. Confirm the target app catalog and deployment owner; their values are not recorded in this repository.
+3. Upload the new `.sppkg` to that catalog, replace the existing solution, and complete the tenant's deployment process. Update the site app where required by its installation setup.
+4. Load a published page without localhost debug parameters. Confirm the web part loads from deployed assets.
+5. Test one-set and two-set entry, Imperial and Metric units, retainer warning/blocking cases, and measurement validation.
+6. Submit a passing calculation and a failed calculation; verify messages, both CSV files, and their linked `Acroset Log` records. Inspect CSVs using the limitations documented in the release notes.
+7. Verify a controlled save failure leaves a clear retry message. Confirm any engineering notification automation separately.
+
+Building the package does not deploy it. Tenant acceptance has to be recorded after these checks are performed.

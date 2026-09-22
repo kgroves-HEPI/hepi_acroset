@@ -3,7 +3,7 @@
   "solution": {
     "name": "acroset-spfx-client-side-solution",
     "id": "9ed6dd6f-448a-4076-a90d-4a1d8de247e1",
-    "version": "1.0.0.0",
+    "version": "1.0.0.1",
     "includeClientSideAssets": true,
     "skipFeatureDeployment": true,
     "isDomainIsolated": false,

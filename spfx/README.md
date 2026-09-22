@@ -37,11 +37,15 @@ This repository contains the Acroset SharePoint Framework web part used to captu
 2. Run `npm install`.
 3. Run `gulp trust-dev-cert`.
 4. Run `gulp serve`.
-5. Open the tenant workbench URL from [docs/handoff.md](/Users/kaelangroves/DEV/acroset-form/spfx/docs/handoff.md:1).
+5. Open the tenant workbench URL from [docs/handoff.md](docs/handoff.md).
 
 ## Documentation
 
-- [Architecture](/Users/kaelangroves/DEV/acroset-form/spfx/docs/architecture.md:1)
-- [Handoff](/Users/kaelangroves/DEV/acroset-form/spfx/docs/handoff.md:1)
-- [SharePoint Dependencies](/Users/kaelangroves/DEV/acroset-form/spfx/docs/sharepoint-dependencies.md:1)
-- [Calculation Validation Logic](/Users/kaelangroves/DEV/acroset-form/spfx/docs/calculation-validation-logic.md:1)
+- [Architecture](docs/architecture.md)
+- [Handoff](docs/handoff.md)
+- [SharePoint Dependencies](docs/sharepoint-dependencies.md)
+- [Calculation Validation Logic](docs/calculation-validation-logic.md)
+
+## Current Build
+
+SharePoint solution version: `1.0.0.1`. See [release notes](docs/release-notes.md) for changes and known limitations, and [release instructions](docs/handoff.md#production-package) for the ship build and deployment checklist.
